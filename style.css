@@ -6,6 +6,7 @@
     --cream: #F8F1E6;
     --gold: #D99A35;
     --orange: #B85C32;
+    --green: #647A45;
     --teal: #4D8278;
     --text: #292D31;
     --muted: #655E55;
@@ -119,7 +120,6 @@ main {
     color: var(--muted);
 }
 
-.button,
 .exhibit-card a {
     display: inline-block;
     background: var(--gold);
@@ -129,11 +129,9 @@ main {
     text-align: center;
     text-decoration: none;
     font-weight: bold;
-    border: none;
-    cursor: pointer;
+    margin-top: 15px;
 }
 
-.button:hover,
 .exhibit-card a:hover {
     background: #E8B65E;
 }
@@ -154,18 +152,19 @@ main {
     margin-bottom: 18px;
 }
 
-.concept-group:nth-of-type(3) h3 {
+.concept-group.taculing h3 {
     border-left-color: var(--orange);
 }
 
-.concept-group:nth-of-type(4) h3 {
+.concept-group.singcang h3 {
     border-left-color: var(--teal);
 }
 
 .concept-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
+    align-items: start;
 }
 
 .concept-card {
@@ -177,10 +176,9 @@ main {
 
 .concept-card img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    background: var(--beige);
+    height: auto;
     display: block;
+    object-fit: contain;
     cursor: zoom-in;
 }
 
@@ -313,9 +311,7 @@ footer strong {
     main {
         padding: 25px 16px;
     }
-}
 
-@media (max-width: 480px) {
     .concept-grid {
         grid-template-columns: 1fr;
     }
