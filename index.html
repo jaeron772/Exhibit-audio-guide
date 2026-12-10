@@ -18,11 +18,12 @@
 
 <main>
 
+    <!-- INTRODUCTION -->
+
     <section class="intro">
         <h2 class="section-heading">
             Harmonizing Communities Through Architecture
         </h2>
-
         <p>
             Discover the communities of Bacolod through the voices,
             experiences, and perspectives of the people who call them home.
@@ -101,33 +102,34 @@
         <!-- BARANGAY 10 -->
 
         <div class="concept-group barangay10">
+
             <h3>Barangay 10</h3>
 
             <div class="concept-grid">
 
                 <article class="concept-card">
-                    <img src="images/barangay-10-01.png"
+                    <img src="images/barangay-10-01.webp"
                          alt="Barangay 10 Concept Board 1"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 01</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/barangay-10-02.png"
+                    <img src="images/barangay-10-02.webp"
                          alt="Barangay 10 Concept Board 2"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 02</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/barangay-10-03.png"
+                    <img src="images/barangay-10-03.webp"
                          alt="Barangay 10 Concept Board 3"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 03</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/barangay-10-04.png"
+                    <img src="images/barangay-10-04.webp"
                          alt="Barangay 10 Concept Board 4"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 04</h4>
@@ -139,33 +141,34 @@
         <!-- BARANGAY TACULING -->
 
         <div class="concept-group taculing">
+
             <h3>Barangay Taculing</h3>
 
             <div class="concept-grid">
 
                 <article class="concept-card">
-                    <img src="images/taculing-01.png"
+                    <img src="images/barangay-taculing-01.webp"
                          alt="Barangay Taculing Concept Board 1"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 01</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/taculing-02.png"
+                    <img src="images/barangay-taculing-02.webp"
                          alt="Barangay Taculing Concept Board 2"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 02</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/taculing-03.png"
+                    <img src="images/barangay-taculing-03.webp"
                          alt="Barangay Taculing Concept Board 3"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 03</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/taculing-04.png"
+                    <img src="images/barangay-taculing-04.webp"
                          alt="Barangay Taculing Concept Board 4"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 04</h4>
@@ -177,33 +180,34 @@
         <!-- BARANGAY SINGCANG -->
 
         <div class="concept-group singcang">
+
             <h3>Barangay Singcang</h3>
 
             <div class="concept-grid">
 
                 <article class="concept-card">
-                    <img src="images/singcang-01.png"
+                    <img src="images/barangay-singcang-01.webp"
                          alt="Barangay Singcang Concept Board 1"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 01</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/singcang-02.png"
+                    <img src="images/barangay-singcang-02.webp"
                          alt="Barangay Singcang Concept Board 2"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 02</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/singcang-03.png"
+                    <img src="images/barangay-singcang-03.webp"
                          alt="Barangay Singcang Concept Board 3"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 03</h4>
                 </article>
 
                 <article class="concept-card">
-                    <img src="images/singcang-04.png"
+                    <img src="images/barangay-singcang-04.webp"
                          alt="Barangay Singcang Concept Board 4"
                          onclick="openLightbox(this.src)">
                     <h4>Concept Board 04</h4>
@@ -213,6 +217,8 @@
         </div>
 
     </section>
+
+    <!-- HEADPHONE REMINDER -->
 
     <p class="headphone-reminder">
         For the best experience, please use headphones or earphones.
@@ -230,9 +236,13 @@
         ×
     </button>
 
-    <img id="lightboxImage" src="" alt="Enlarged concept board">
+    <img id="lightboxImage"
+         src=""
+         alt="Enlarged concept board">
 
 </div>
+
+<!-- FOOTER -->
 
 <footer>
     <strong>TINIG</strong>
@@ -240,7 +250,10 @@
     <p>Community Audio Guide | Bacolod City</p>
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
     function openLightbox(src) {
         document.getElementById("lightboxImage").src = src;
         document.getElementById("lightbox").classList.add("open");
@@ -255,6 +268,7 @@
             closeLightbox();
         }
     });
+
 </script>
 
 </body>
