@@ -4,122 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TINIG | Community Audio Guide</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    <title>TINIG | Harmonizing Communities</title>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f3ee;
-            color: #252525;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #263d35;
-            color: white;
-            text-align: center;
-            padding: 45px 20px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 2.4rem;
-            letter-spacing: 3px;
-        }
-
-        header p {
-            margin: 8px 0 0;
-            color: #e1e8e2;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 35px 20px;
-        }
-
-        .intro {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .intro h2 {
-            color: #263d35;
-        }
-
-        .exhibits {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .exhibit-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .exhibit-card h3 {
-            color: #263d35;
-            margin-top: 0;
-        }
-
-        .exhibit-card p {
-            flex-grow: 1;
-        }
-
-        .exhibit-card a {
-            display: block;
-            text-align: center;
-            background: #263d35;
-            color: white;
-            padding: 12px;
-            border-radius: 7px;
-            text-decoration: none;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        .exhibit-card a:hover {
-            background: #3c5b4e;
-        }
-
-        .headphone-reminder {
-            text-align: center;
-            margin-top: 35px;
-            color: #555;
-            font-size: 0.9rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #263d35;
-            color: white;
-            font-size: 0.85rem;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <h1>TINIG</h1>
-    <p>Listening. Designing. Building Together. </p>
+    <h1 class="brand">TINIG</h1>
+    <p class="tagline">LISTENING. DESIGNING. BUILDING TOGETHER.</p>
+    <p class="header-subtitle">COMMUNITY AUDIO GUIDE</p>
 </header>
 
 <main>
 
+    <!-- INTRODUCTION -->
     <section class="intro">
-        <h2>Discover the Communities of Bacolod</h2>
+        <h2 class="section-heading">
+            Harmonizing Communities Through Architecture
+        </h2>
 
         <p>
             Discover the communities of Bacolod through the voices,
@@ -130,59 +35,234 @@
         </p>
     </section>
 
-    <section class="exhibits">
+    <!-- EXHIBIT CARDS -->
+    <section>
 
-        <div class="exhibit-card">
+        <h2 class="section-heading">Explore the Exhibits</h2>
+
+        <p class="section-intro">
+            Discover the stories, experiences, and aspirations of three
+            communities in Bacolod City.
+        </p>
+
+        <div class="exhibits">
+
+            <article class="exhibit-card">
+                <h3>Barangay 10</h3>
+
+                <p>
+                    Every community has a story shaped by the people who
+                    live, work, and interact within it. Explore Barangay 10
+                    through the experiences and perspectives of its residents.
+                    Discover their shared spaces, understand their needs and
+                    aspirations, and imagine how collective ideas can help
+                    create a more welcoming, inclusive, and thriving
+                    neighborhood.
+                </p>
+
+                <a href="exhibit-01.html">EXPLORE EXHIBIT</a>
+            </article>
+
+            <article class="exhibit-card">
+                <h3>Barangay Taculing</h3>
+
+                <p>
+                    Explore Barangay Taculing through the perspectives of
+                    its community. Discover the everyday experiences, shared
+                    spaces, and aspirations of its residents, and how
+                    collective ideas can contribute to a more welcoming,
+                    inclusive, and thriving neighborhood.
+                </p>
+
+                <a href="exhibit-02.html">EXPLORE EXHIBIT</a>
+            </article>
+
+            <article class="exhibit-card">
+                <h3>Barangay Singcang</h3>
+
+                <p>
+                    Get to know Barangay Singcang through the people who
+                    make it what it is. Discover its character, understand
+                    the needs and aspirations of its residents, and explore
+                    possibilities for creating a better place for everyone.
+                </p>
+
+                <a href="exhibit-03.html">EXPLORE EXHIBIT</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONCEPT BOARDS -->
+    <section class="concept-section">
+
+        <h2 class="section-heading">Architectural Concept Boards</h2>
+
+        <p class="section-intro">
+            Explore the architectural concepts and design proposals
+            developed for the three communities. Each board presents
+            ideas and possibilities for creating more inclusive,
+            connected, and thriving neighborhoods.
+            Tap an image to view it in a larger size.
+        </p>
+
+        <!-- BARANGAY 10 -->
+        <div class="concept-group">
+
             <h3>Barangay 10</h3>
 
-            <p>
-                Every community has a story shaped by the people who live,
-                work, and interact within it. Discover the character of
-                Barangay 10, the experiences of its residents, and their
-                shared vision for a better neighborhood.
-            </p>
+            <div class="concept-grid">
 
-            <a href="exhibit-01.html">Explore Exhibit</a>
+                <article class="concept-card">
+                    <img src="images/barangay-10-01.jpg"
+                         alt="Barangay 10 Concept Board 1"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 01</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/barangay-10-02.jpg"
+                         alt="Barangay 10 Concept Board 2"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 02</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/barangay-10-03.jpg"
+                         alt="Barangay 10 Concept Board 3"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 03</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/barangay-10-04.jpg"
+                         alt="Barangay 10 Concept Board 4"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 04</h4>
+                </article>
+
+            </div>
         </div>
 
-        <div class="exhibit-card">
+        <!-- BARANGAY TACULING -->
+        <div class="concept-group">
+
             <h3>Barangay Taculing</h3>
 
-            <p>
-                Explore Barangay Taculing through the perspectives of its
-                community. Discover the everyday experiences, shared spaces,
-                and aspirations of its residents, and how collective ideas
-                can contribute to a more welcoming, inclusive, and thriving
-                neighborhood.
-            </p>
+            <div class="concept-grid">
 
-            <a href="exhibit-02.html">Explore Exhibit</a>
+                <article class="concept-card">
+                    <img src="images/taculing-01.jpg"
+                         alt="Barangay Taculing Concept Board 1"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 01</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/taculing-02.jpg"
+                         alt="Barangay Taculing Concept Board 2"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 02</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/taculing-03.jpg"
+                         alt="Barangay Taculing Concept Board 3"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 03</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/taculing-04.jpg"
+                         alt="Barangay Taculing Concept Board 4"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 04</h4>
+                </article>
+
+            </div>
         </div>
 
-        <div class="exhibit-card">
+        <!-- BARANGAY SINGCANG -->
+        <div class="concept-group">
+
             <h3>Barangay Singcang</h3>
 
-            <p>
-                Get to know Barangay Singcang through the people who make it
-                what it is. Discover its character, understand the needs
-                and aspirations of its residents, and explore possibilities
-                for creating a better place for everyone.
-            </p>
+            <div class="concept-grid">
 
-            <a href="exhibit-03.html">Explore Exhibit</a>
+                <article class="concept-card">
+                    <img src="images/singcang-01.jpg"
+                         alt="Barangay Singcang Concept Board 1"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 01</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/singcang-02.jpg"
+                         alt="Barangay Singcang Concept Board 2"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 02</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/singcang-03.jpg"
+                         alt="Barangay Singcang Concept Board 3"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 03</h4>
+                </article>
+
+                <article class="concept-card">
+                    <img src="images/singcang-04.jpg"
+                         alt="Barangay Singcang Concept Board 4"
+                         onclick="openLightbox(this.src)">
+                    <h4>Concept Board 04</h4>
+                </article>
+
+            </div>
         </div>
 
     </section>
 
     <p class="headphone-reminder">
-        🎧 For the best experience, please use headphones or earphones.
+        For the best experience, please use headphones or earphones.
     </p>
 
 </main>
 
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+    <button class="lightbox-close"
+            aria-label="Close image"
+            onclick="closeLightbox()">
+        ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="Enlarged concept board">
+
+</div>
+
 <footer>
-    <p>TINIG | Community Audio Guide</p>
+    <strong>TINIG</strong>
+    <p>LISTENING. DESIGNING. BUILDING TOGETHER.</p>
+    <p>Community Audio Guide | Bacolod City</p>
 </footer>
+
+<script>
+    function openLightbox(src) {
+        document.getElementById("lightboxImage").src = src;
+        document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
+</script>
 
 </body>
 </html>
