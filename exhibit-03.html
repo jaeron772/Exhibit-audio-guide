@@ -4,128 +4,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TINIG | Barangay Singcang</title>
+    <meta name="theme-color" content="#172c40">
+    <title>Barangay Singcang | TINIG</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-    <h1 class="brand">TINIG</h1>
+<header class="audio-header">
+    <p class="eyebrow">TINIG COMMUNITY AUDIO GUIDE</p>
+    <h1>Barangay Singcang</h1>
     <p class="tagline">LISTENING. DESIGNING. BUILDING TOGETHER.</p>
-    <p class="header-subtitle">BARANGAY SINGCANG</p>
 </header>
 
-<main>
+<main class="audio-container">
 
-    <section class="exhibit-card">
-
-        <h2 class="section-heading">Discover Barangay Singcang</h2>
-
+    <section class="audio-description">
+        <p class="eyebrow">COMMUNITY EXHIBIT 03</p>
+        <h2>Discover Barangay Singcang</h2>
         <p>
             Get to know Barangay Singcang through the people who make it
-            what it is. Discover its character, understand the needs
-            and aspirations of its residents, and explore possibilities
-            for creating a better place for everyone.
+            what it is. Discover its character, understand the needs and
+            aspirations of its residents, and explore possibilities for
+            creating a better place for everyone.
         </p>
+    </section>
 
-        <div class="player">
+    <section class="player-card">
+        <p class="player-label">BARANGAY SINGCANG AUDIO EXPERIENCE</p>
 
-            <audio id="audio" preload="metadata">
-                <source src="audio/exhibit-03.mp3" type="audio/mpeg">
-                Your browser does not support audio playback.
-            </audio>
+        <audio id="audio" preload="metadata">
+            <source src="audio/exhibit-03.mp3" type="audio/mpeg">
+        </audio>
 
-            <button id="playButton" type="button">
-                ▶ TAP TO LISTEN
-            </button>
+        <button class="play-button" id="playButton">TAP TO LISTEN</button>
 
-            <input type="range" id="progress"
-                   value="0" min="0" max="100"
+        <div class="progress-container">
+            <input class="progress-bar" type="range"
+                   id="progress" min="0" max="100" value="0"
                    aria-label="Audio progress">
-
-            <div class="time">
+            <div class="time-display">
                 <span id="currentTime">0:00</span>
                 <span id="duration">0:00</span>
             </div>
-
         </div>
 
         <p class="headphone-reminder">
             For the best experience, please use headphones or earphones.
         </p>
-
     </section>
 
-    <a class="back-link" href="index.html">
-        ← BACK TO ALL EXHIBITS
-    </a>
+    <section class="concept-section">
+        <div class="section-heading">
+            <p class="eyebrow">DESIGNING TOGETHER</p>
+            <h2>Barangay Singcang Concept Boards</h2>
+            <p>Swipe through the four architectural concept boards.</p>
+        </div>
+
+        <div class="concept-group">
+            <div class="gallery" data-gallery>
+                <button class="gallery-arrow previous" aria-label="Previous image">‹</button>
+                <div class="gallery-track">
+                    <div class="gallery-slide"><img src="images/barangay-singcang-01.png" alt="Barangay Singcang Concept Board 1" loading="lazy"></div>
+                    <div class="gallery-slide"><img src="images/barangay-singcang-02.png" alt="Barangay Singcang Concept Board 2" loading="lazy"></div>
+                    <div class="gallery-slide"><img src="images/barangay-singcang-03.png" alt="Barangay Singcang Concept Board 3" loading="lazy"></div>
+                    <div class="gallery-slide"><img src="images/barangay-singcang-04.png" alt="Barangay Singcang Concept Board 4" loading="lazy"></div>
+                </div>
+                <button class="gallery-arrow next" aria-label="Next image">›</button>
+                <div class="gallery-counter">01 / 04</div>
+            </div>
+
+            <div class="gallery-dots">
+                <button class="active" aria-label="Image 1"></button>
+                <button aria-label="Image 2"></button>
+                <button aria-label="Image 3"></button>
+                <button aria-label="Image 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <a class="back-link" href="index.html">← BACK TO TINIG HOMEPAGE</a>
 
 </main>
 
-<footer>
-    <strong>TINIG</strong>
-    <p>LISTENING. DESIGNING. BUILDING TOGETHER.</p>
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Close image">×</button>
+    <img id="lightbox-image" src="" alt="Enlarged concept board">
+</div>
+
+<footer class="audio-footer">
+    TINIG • LISTENING. DESIGNING. BUILDING TOGETHER.
 </footer>
 
 <script>
-    const audio = document.getElementById("audio");
-    const playButton = document.getElementById("playButton");
-    const progress = document.getElementById("progress");
-    const currentTimeDisplay = document.getElementById("currentTime");
-    const durationDisplay = document.getElementById("duration");
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("playButton");
+const progress = document.getElementById("progress");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
 
-    function formatTime(seconds) {
-        if (!Number.isFinite(seconds)) return "0:00";
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+    return minutes + ":" + String(remaining).padStart(2, "0");
+}
 
-        const minutes = Math.floor(seconds / 60);
-        const remaining = Math.floor(seconds % 60);
+playButton.addEventListener("click", async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+            playButton.textContent = "PAUSE AUDIO";
+        } catch {
+            playButton.textContent = "AUDIO NOT AVAILABLE";
+        }
+    } else {
+        audio.pause();
+        playButton.textContent = "RESUME AUDIO";
+    }
+});
 
-        return minutes + ":" + String(remaining).padStart(2, "0");
+audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+    currentTime.textContent = formatTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        progress.value = audio.currentTime / audio.duration * 100;
+    }
+});
+
+progress.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = progress.value / 100 * audio.duration;
+    }
+});
+
+audio.addEventListener("ended", () => {
+    playButton.textContent = "PLAY AGAIN";
+    progress.value = 0;
+});
+
+audio.addEventListener("error", () => {
+    playButton.textContent = "AUDIO NOT AVAILABLE";
+});
+
+function setupGallery() {
+    const gallery = document.querySelector("[data-gallery]");
+    const track = gallery.querySelector(".gallery-track");
+    const slides = Array.from(track.children);
+    const counter = gallery.querySelector(".gallery-counter");
+    const dots = document.querySelectorAll(".gallery-dots button");
+
+    function update() {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        counter.textContent =
+            String(index + 1).padStart(2, "0") + " / 04";
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
     }
 
-    playButton.addEventListener("click", async () => {
-        if (audio.paused) {
-            try {
-                await audio.play();
-            } catch (error) {
-                playButton.textContent = "▶ TAP TO LISTEN";
-            }
-        } else {
-            audio.pause();
-        }
+    function goTo(index) {
+        index = Math.max(0, Math.min(index, slides.length - 1));
+        track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+    }
+
+    gallery.querySelector(".previous").addEventListener("click", () => {
+        goTo(Math.round(track.scrollLeft / track.clientWidth) - 1);
     });
 
-    audio.addEventListener("play", () => {
-        playButton.textContent = "❚❚ PAUSE";
+    gallery.querySelector(".next").addEventListener("click", () => {
+        goTo(Math.round(track.scrollLeft / track.clientWidth) + 1);
     });
 
-    audio.addEventListener("pause", () => {
-        playButton.textContent = "▶ TAP TO LISTEN";
+    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+}
+
+function setupLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const enlarged = document.getElementById("lightbox-image");
+
+    document.querySelectorAll(".gallery-slide img").forEach(img => {
+        img.addEventListener("click", () => {
+            enlarged.src = img.src;
+            enlarged.alt = img.alt;
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
     });
 
-    audio.addEventListener("loadedmetadata", () => {
-        durationDisplay.textContent = formatTime(audio.duration);
-    });
+    function close() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+    }
 
-    audio.addEventListener("timeupdate", () => {
-        currentTimeDisplay.textContent = formatTime(audio.currentTime);
-
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            progress.value = audio.currentTime / audio.duration * 100;
-        }
+    lightbox.querySelector(".lightbox-close").addEventListener("click", close);
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) close();
     });
-
-    progress.addEventListener("input", () => {
-        if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = progress.value / 100 * audio.duration;
-        }
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") close();
     });
+}
 
-    audio.addEventListener("ended", () => {
-        playButton.textContent = "▶ PLAY AGAIN";
-        progress.value = 0;
-    });
+setupGallery();
+setupLightbox();
 </script>
 
 </body>
