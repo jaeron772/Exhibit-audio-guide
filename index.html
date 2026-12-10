@@ -95,145 +95,187 @@
         </div>
     </section>
 
-    <section class="concept-section" id="concept-boards">
+    
+<!-- CONCEPT BOARDS -->
 
-        <div class="section-heading">
-            <p class="eyebrow">DESIGNING TOGETHER</p>
-            <h2>Architectural Concept Boards</h2>
-            <p>
-                Explore the architectural concepts and design proposals
-                developed for the three communities. Each board presents
-                ideas and possibilities for creating more inclusive,
-                connected, and thriving neighborhoods.
-            </p>
-            <p class="gallery-instruction">
-                Select any concept board to view it in full size.
-            </p>
-        </div>
+<section class="concept-section" id="concept-boards">
 
-        <div class="concept-group">
-            <div class="concept-group-heading">
-                <span>01</span>
-                <h3>Barangay 10</h3>
-            </div>
-
-            <div class="concept-grid">
-                <figure class="concept-card">
-                    <img src="images/barangay-10-01.png"
-                         alt="Barangay 10 Concept Board 01"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 01</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-10-02.png"
-                         alt="Barangay 10 Concept Board 02"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 02</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-10-03.png"
-                         alt="Barangay 10 Concept Board 03"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 03</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-10-04.png"
-                         alt="Barangay 10 Concept Board 04"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 04</figcaption>
-                </figure>
-            </div>
-        </div>
-
-        <div class="concept-group">
-            <div class="concept-group-heading">
-                <span>02</span>
-                <h3>Barangay Taculing</h3>
-            </div>
-
-            <div class="concept-grid">
-                <figure class="concept-card">
-                    <img src="images/barangay-taculing-01.png"
-                         alt="Barangay Taculing Concept Board 01"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 01</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-taculing-02.png"
-                         alt="Barangay Taculing Concept Board 02"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 02</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-taculing-03.png"
-                         alt="Barangay Taculing Concept Board 03"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 03</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-taculing-04.png"
-                         alt="Barangay Taculing Concept Board 04"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 04</figcaption>
-                </figure>
-            </div>
-        </div>
-
-        <div class="concept-group">
-            <div class="concept-group-heading">
-                <span>03</span>
-                <h3>Barangay Singcang</h3>
-            </div>
-
-            <div class="concept-grid">
-                <figure class="concept-card">
-                    <img src="images/barangay-singcang-01.png"
-                         alt="Barangay Singcang Concept Board 01"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 01</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-singcang-02.png"
-                         alt="Barangay Singcang Concept Board 02"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 02</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-singcang-03.png"
-                         alt="Barangay Singcang Concept Board 03"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 03</figcaption>
-                </figure>
-
-                <figure class="concept-card">
-                    <img src="images/barangay-singcang-04.png"
-                         alt="Barangay Singcang Concept Board 04"
-                         onclick="openLightbox(this)">
-                    <figcaption>CONCEPT BOARD 04</figcaption>
-                </figure>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="closing-section">
-        <p class="eyebrow">TINIG</p>
-        <h2>Better communities begin with listening.</h2>
+    <div class="section-heading">
+        <p class="eyebrow">DESIGNING TOGETHER</p>
+        <h2>Architectural Concept Boards</h2>
         <p>
-            Listening to people. Understanding places.
-            Building possibilities together.
+            Explore the architectural concepts and design proposals
+            developed for the three communities. Swipe through each
+            collection to discover ideas for more inclusive,
+            connected, and thriving neighborhoods.
         </p>
-    </section>
+    </div>
 
-</main>
+    <!-- BARANGAY 10 -->
+
+    <div class="concept-group">
+        <div class="concept-group-heading">
+            <span>01</span>
+            <div>
+                <h3>Barangay 10</h3>
+                <p>Explore the community design proposals.</p>
+            </div>
+        </div>
+
+        <div class="gallery" data-gallery>
+            <button class="gallery-arrow previous"
+                    aria-label="Previous image"
+                    onclick="moveGallery(this, -1)">‹</button>
+
+            <div class="gallery-track">
+                <div class="gallery-slide">
+                    <img src="images/barangay-10-01.png"
+                         alt="Barangay 10 Concept Board 1"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-10-02.png"
+                         alt="Barangay 10 Concept Board 2"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-10-03.png"
+                         alt="Barangay 10 Concept Board 3"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-10-04.png"
+                         alt="Barangay 10 Concept Board 4"
+                         onclick="openLightbox(this)">
+                </div>
+            </div>
+
+            <button class="gallery-arrow next"
+                    aria-label="Next image"
+                    onclick="moveGallery(this, 1)">›</button>
+
+            <div class="gallery-counter">01 / 04</div>
+        </div>
+
+        <div class="gallery-dots">
+            <button class="active" aria-label="Image 1"></button>
+            <button aria-label="Image 2"></button>
+            <button aria-label="Image 3"></button>
+            <button aria-label="Image 4"></button>
+        </div>
+    </div>
+
+    <!-- BARANGAY TACULING -->
+
+    <div class="concept-group">
+        <div class="concept-group-heading">
+            <span>02</span>
+            <div>
+                <h3>Barangay Taculing</h3>
+                <p>Explore the community design proposals.</p>
+            </div>
+        </div>
+
+        <div class="gallery" data-gallery>
+            <button class="gallery-arrow previous"
+                    aria-label="Previous image"
+                    onclick="moveGallery(this, -1)">‹</button>
+
+            <div class="gallery-track">
+                <div class="gallery-slide">
+                    <img src="images/barangay-taculing-01.png"
+                         alt="Barangay Taculing Concept Board 1"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-taculing-02.png"
+                         alt="Barangay Taculing Concept Board 2"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-taculing-03.png"
+                         alt="Barangay Taculing Concept Board 3"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-taculing-04.png"
+                         alt="Barangay Taculing Concept Board 4"
+                         onclick="openLightbox(this)">
+                </div>
+            </div>
+
+            <button class="gallery-arrow next"
+                    aria-label="Next image"
+                    onclick="moveGallery(this, 1)">›</button>
+
+            <div class="gallery-counter">01 / 04</div>
+        </div>
+
+        <div class="gallery-dots">
+            <button class="active" aria-label="Image 1"></button>
+            <button aria-label="Image 2"></button>
+            <button aria-label="Image 3"></button>
+            <button aria-label="Image 4"></button>
+        </div>
+    </div>
+
+    <!-- BARANGAY SINGCANG -->
+
+    <div class="concept-group">
+        <div class="concept-group-heading">
+            <span>03</span>
+            <div>
+                <h3>Barangay Singcang</h3>
+                <p>Explore the community design proposals.</p>
+            </div>
+        </div>
+
+        <div class="gallery" data-gallery>
+            <button class="gallery-arrow previous"
+                    aria-label="Previous image"
+                    onclick="moveGallery(this, -1)">‹</button>
+
+            <div class="gallery-track">
+                <div class="gallery-slide">
+                    <img src="images/barangay-singcang-01.png"
+                         alt="Barangay Singcang Concept Board 1"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-singcang-02.png"
+                         alt="Barangay Singcang Concept Board 2"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-singcang-03.png"
+                         alt="Barangay Singcang Concept Board 3"
+                         onclick="openLightbox(this)">
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/barangay-singcang-04.png"
+                         alt="Barangay Singcang Concept Board 4"
+                         onclick="openLightbox(this)">
+                </div>
+            </div>
+
+            <button class="gallery-arrow next"
+                    aria-label="Next image"
+                    onclick="moveGallery(this, 1)">›</button>
+
+            <div class="gallery-counter">01 / 04</div>
+        </div>
+
+        <div class="gallery-dots">
+            <button class="active" aria-label="Image 1"></button>
+            <button aria-label="Image 2"></button>
+            <button aria-label="Image 3"></button>
+            <button aria-label="Image 4"></button>
+        </div>
+    </div>
+
+</section>
+
+<!-- IMAGE LIGHTBOX -->
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close"
@@ -242,20 +284,72 @@
     <img id="lightbox-image" src="" alt="Enlarged concept board">
 </div>
 
-<footer class="site-footer">
-    <h2>TINIG</h2>
-    <p>LISTENING. DESIGNING. BUILDING TOGETHER.</p>
-    <p class="footer-small">COMMUNITY AUDIO GUIDE • BACOLOD CITY</p>
-</footer>
-
 <script>
-    function openLightbox(image) {
-        const lightbox = document.getElementById("lightbox");
-        const enlarged = document.getElementById("lightbox-image");
+    function moveGallery(button, direction) {
+        const gallery = button.closest(".concept-group")
+                               .querySelector("[data-gallery]");
+        const track = gallery.querySelector(".gallery-track");
+        const slides = track.querySelectorAll(".gallery-slide");
 
-        enlarged.src = image.src;
-        enlarged.alt = image.alt;
-        lightbox.classList.add("active");
+        let index = Number(gallery.dataset.index || 0);
+        index = (index + direction + slides.length) % slides.length;
+
+        gallery.dataset.index = index;
+        track.style.transform = `translateX(-${index * 100}%)`;
+
+        updateGallery(gallery);
+    }
+
+    function updateGallery(gallery) {
+        const index = Number(gallery.dataset.index || 0);
+        const counter = gallery.querySelector(".gallery-counter");
+        const dots = gallery.parentElement.querySelectorAll(".gallery-dots button");
+
+        counter.textContent =
+            String(index + 1).padStart(2, "0") + " / 04";
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+    }
+
+    document.querySelectorAll(".gallery-dots").forEach(dotGroup => {
+        dotGroup.querySelectorAll("button").forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                const gallery = dotGroup.previousElementSibling;
+                gallery.dataset.index = index;
+                gallery.querySelector(".gallery-track").style.transform =
+                    `translateX(-${index * 100}%)`;
+                updateGallery(gallery);
+            });
+        });
+    });
+
+    document.querySelectorAll(".gallery").forEach(gallery => {
+        let startX = 0;
+        let endX = 0;
+
+        gallery.addEventListener("touchstart", event => {
+            startX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        gallery.addEventListener("touchend", event => {
+            endX = event.changedTouches[0].screenX;
+
+            if (Math.abs(startX - endX) > 45) {
+                const direction = startX > endX ? 1 : -1;
+                const button = gallery.querySelector(
+                    direction === 1 ? ".next" : ".previous"
+                );
+                moveGallery(button, direction);
+            }
+        }, { passive: true });
+    });
+
+    function openLightbox(image) {
+        document.getElementById("lightbox-image").src = image.src;
+        document.getElementById("lightbox-image").alt = image.alt;
+        document.getElementById("lightbox").classList.add("active");
         document.body.style.overflow = "hidden";
     }
 
@@ -264,10 +358,8 @@
         document.body.style.overflow = "";
     }
 
-    document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-            closeLightbox();
-        }
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeLightbox();
     });
 </script>
 
