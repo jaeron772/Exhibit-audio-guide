@@ -15,6 +15,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -60,6 +64,12 @@ main {
     padding: 35px 20px;
 }
 
+.intro {
+    text-align: center;
+    margin: 0 auto 40px;
+    max-width: 800px;
+}
+
 .section-heading {
     color: var(--navy);
     text-align: center;
@@ -72,17 +82,6 @@ main {
     margin: 0 auto 30px;
     text-align: center;
     color: var(--muted);
-}
-
-.intro {
-    text-align: center;
-    margin: 0 auto 40px;
-    max-width: 800px;
-}
-
-.intro h2 {
-    color: var(--navy);
-    font-size: 1.8rem;
 }
 
 .exhibits {
@@ -143,9 +142,29 @@ main {
     margin-top: 55px;
 }
 
+.concept-group {
+    margin-top: 40px;
+}
+
+.concept-group h3 {
+    color: var(--navy);
+    font-size: 1.4rem;
+    border-left: 5px solid var(--gold);
+    padding-left: 12px;
+    margin-bottom: 18px;
+}
+
+.concept-group:nth-of-type(3) h3 {
+    border-left-color: var(--orange);
+}
+
+.concept-group:nth-of-type(4) h3 {
+    border-left-color: var(--teal);
+}
+
 .concept-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -159,22 +178,17 @@ main {
 .concept-card img {
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--beige);
     display: block;
     cursor: zoom-in;
 }
 
-.concept-card h3 {
+.concept-card h4 {
     color: var(--navy);
-    padding: 0 16px;
-    margin-bottom: 5px;
-}
-
-.concept-card p {
-    padding: 0 16px 16px;
-    color: var(--muted);
-    margin-top: 0;
-    font-size: 0.9rem;
+    padding: 12px 14px;
+    margin: 0;
+    font-size: 1rem;
 }
 
 .player {
@@ -298,5 +312,11 @@ footer strong {
 
     main {
         padding: 25px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .concept-grid {
+        grid-template-columns: 1fr;
     }
 }
