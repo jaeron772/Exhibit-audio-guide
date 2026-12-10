@@ -5,113 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TINIG | Barangay Singcang</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f3ee;
-            color: #252525;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #263d35;
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        header h1 {
-            margin: 0;
-        }
-
-        main {
-            max-width: 650px;
-            margin: auto;
-            padding: 35px 20px;
-        }
-
-        .content {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-        }
-
-        .description {
-            color: #555;
-        }
-
-        .player {
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        button {
-            border: none;
-            border-radius: 8px;
-            padding: 16px 25px;
-            background: #263d35;
-            color: white;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        button:hover {
-            background: #3c5b4e;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            margin-top: 15px;
-            accent-color: #263d35;
-        }
-
-        .time {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            color: #666;
-        }
-
-        .headphone-reminder {
-            text-align: center;
-            margin-top: 25px;
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: #263d35;
-            font-weight: bold;
-            text-decoration: none;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <h1>Barangay Singcang</h1>
-    <p>TINIG Community Audio Guide</p>
+    <h1 class="brand">TINIG</h1>
+    <p class="tagline">LISTENING. DESIGNING. BUILDING TOGETHER.</p>
+    <p class="header-subtitle">BARANGAY SINGCANG</p>
 </header>
 
 <main>
-    <section class="content">
 
-        <h2>Discover Barangay Singcang</h2>
+    <section class="exhibit-card">
 
-        <p class="description">
+        <h2 class="section-heading">Discover Barangay Singcang</h2>
+
+        <p>
             Get to know Barangay Singcang through the people who make it
             what it is. Discover its character, understand the needs
             and aspirations of its residents, and explore possibilities
@@ -125,16 +36,13 @@
                 Your browser does not support audio playback.
             </audio>
 
-            <button id="playButton" type="button">▶ TAP TO LISTEN</button>
+            <button id="playButton" type="button">
+                ▶ TAP TO LISTEN
+            </button>
 
-            <input
-                type="range"
-                id="progress"
-                value="0"
-                min="0"
-                max="100"
-                aria-label="Audio progress"
-            >
+            <input type="range" id="progress"
+                   value="0" min="0" max="100"
+                   aria-label="Audio progress">
 
             <div class="time">
                 <span id="currentTime">0:00</span>
@@ -144,13 +52,21 @@
         </div>
 
         <p class="headphone-reminder">
-            🎧 For the best experience, please use headphones or earphones.
+            For the best experience, please use headphones or earphones.
         </p>
 
     </section>
 
-    <a class="back-link" href="index.html">← Back to All Exhibits</a>
+    <a class="back-link" href="index.html">
+        ← BACK TO ALL EXHIBITS
+    </a>
+
 </main>
+
+<footer>
+    <strong>TINIG</strong>
+    <p>LISTENING. DESIGNING. BUILDING TOGETHER.</p>
+</footer>
 
 <script>
     const audio = document.getElementById("audio");
@@ -163,9 +79,9 @@
         if (!Number.isFinite(seconds)) return "0:00";
 
         const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = Math.floor(seconds % 60);
+        const remaining = Math.floor(seconds % 60);
 
-        return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+        return minutes + ":" + String(remaining).padStart(2, "0");
     }
 
     playButton.addEventListener("click", async () => {
@@ -196,13 +112,13 @@
         currentTimeDisplay.textContent = formatTime(audio.currentTime);
 
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            progress.value = (audio.currentTime / audio.duration) * 100;
+            progress.value = audio.currentTime / audio.duration * 100;
         }
     });
 
     progress.addEventListener("input", () => {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (progress.value / 100) * audio.duration;
+            audio.currentTime = progress.value / 100 * audio.duration;
         }
     });
 
