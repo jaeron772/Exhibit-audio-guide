@@ -2,156 +2,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f3ee">
-<title>Explore the Exhibit</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINIG | Community Audio Guide</title>
 
-<style>
-:root {
-  --ink: #20231f;
-  --muted: #666b63;
-  --paper: #f5f3ee;
-  --card: #fffefa;
-  --line: #deded5;
-  --accent: #344c3b;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-* { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f3ee;
+            color: #252525;
+            line-height: 1.6;
+        }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Arial, sans-serif;
-}
+        header {
+            background: #263d35;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
 
-main {
-  width: min(650px, 100% - 32px);
-  margin: 0 auto;
-  padding: 48px 0 60px;
-}
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            letter-spacing: 3px;
+        }
 
-.eyebrow {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
+        header p {
+            margin: 8px 0 0;
+            color: #e1e8e2;
+        }
 
-h1 {
-  font-family: Georgia, serif;
-  font-size: 38px;
-  font-weight: normal;
-  margin-bottom: 10px;
-}
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px 20px;
+        }
 
-.intro {
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
 
-.exhibit {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 23px;
-  margin-bottom: 15px;
-  text-decoration: none;
-  color: var(--ink);
-  transition: transform 0.2s;
-}
+        .intro h2 {
+            color: #263d35;
+        }
 
-.exhibit:active {
-  transform: scale(0.98);
-}
+        .exhibits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
 
-.number {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
+        .exhibit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
 
-.exhibit h2 {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  font-weight: normal;
-  margin: 8px 0;
-}
+        .exhibit-card h3 {
+            color: #263d35;
+            margin-top: 0;
+        }
 
-.exhibit p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
-}
+        .exhibit-card p {
+            flex-grow: 1;
+        }
 
-.open {
-  display: block;
-  color: var(--accent);
-  font-weight: bold;
-  font-size: 13px;
-  margin-top: 18px;
-}
+        .exhibit-card a {
+            display: block;
+            text-align: center;
+            background: #263d35;
+            color: white;
+            padding: 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
 
-.listening-reminder {
-  text-align: center;
-  color: #666b63;
-  font-size: 12px;
-  margin-top: 30px;
-}
+        .exhibit-card a:hover {
+            background: #3c5b4e;
+        }
 
-footer {
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  margin-top: 20px;
-}
-</style>
+        .headphone-reminder {
+            text-align: center;
+            margin-top: 35px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #263d35;
+            color: white;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 
 <body>
+
+<header>
+    <h1>TINIG</h1>
+    <p>Community Voices. Shared Spaces. Better Neighborhoods.</p>
+</header>
+
 <main>
 
-  <p class="eyebrow">Visitor Audio Guide</p>
+    <section class="intro">
+        <h2>Discover the Communities of Bacolod</h2>
 
-  <h1>Explore the Exhibit</h1>
+        <p>
+            Discover the communities of Bacolod through the voices,
+            experiences, and perspectives of the people who call them home.
+            Explore their neighborhoods, understand their needs, and imagine
+            how thoughtful design and collective participation can help
+            create better places to live, work, and thrive.
+        </p>
+    </section>
 
-  <p class="intro">
-    Discover the stories, history, culture, and heritage
-    of our communities through these audio guides.
-  </p>
+    <section class="exhibits">
 
-  <a class="exhibit" href="exhibit-01.html">
-    <div class="number">Exhibit 01</div>
-    <h2>Barangay 01</h2>
-    <p>Explore the history and heritage of this community.</p>
-    <span class="open">OPEN AUDIO GUIDE →</span>
-  </a>
+        <div class="exhibit-card">
+            <h3>Barangay 10</h3>
 
-  <a class="exhibit" href="exhibit-02.html">
-    <div class="number">Exhibit 02</div>
-    <h2>Barangay Taculing</h2>
-    <p>Explore the history and heritage of Barangay Taculing.</p>
-    <span class="open">OPEN AUDIO GUIDE →</span>
-  </a>
+            <p>
+                Every community has a story shaped by the people who live,
+                work, and interact within it. Discover the character of
+                Barangay 10, the experiences of its residents, and their
+                shared vision for a better neighborhood.
+            </p>
 
-  <a class="exhibit" href="exhibit-03.html">
-    <div class="number">Exhibit 03</div>
-    <h2>Barangay 03</h2>
-    <p>Explore the history and heritage of this community.</p>
-    <span class="open">OPEN AUDIO GUIDE →</span>
-  </a>
+            <a href="exhibit-01.html">Explore Exhibit</a>
+        </div>
 
-  <p class="listening-reminder">
-    🎧 For the best experience, please use headphones or earphones.
-  </p>
+        <div class="exhibit-card">
+            <h3>Barangay Taculing</h3>
 
-  <footer>Thank you for visiting.</footer>
+            <p>
+                Explore Barangay Taculing through the perspectives of its
+                community. Discover the everyday experiences, shared spaces,
+                and aspirations of its residents, and how collective ideas
+                can contribute to a more welcoming, inclusive, and thriving
+                neighborhood.
+            </p>
+
+            <a href="exhibit-02.html">Explore Exhibit</a>
+        </div>
+
+        <div class="exhibit-card">
+            <h3>Barangay Singcang</h3>
+
+            <p>
+                Get to know Barangay Singcang through the people who make it
+                what it is. Discover its character, understand the needs
+                and aspirations of its residents, and explore possibilities
+                for creating a better place for everyone.
+            </p>
+
+            <a href="exhibit-03.html">Explore Exhibit</a>
+        </div>
+
+    </section>
+
+    <p class="headphone-reminder">
+        🎧 For the best experience, please use headphones or earphones.
+    </p>
 
 </main>
+
+<footer>
+    <p>TINIG | Community Audio Guide</p>
+</footer>
+
 </body>
 </html>
