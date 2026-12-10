@@ -5,19 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exhibit 03 - Audio Guide</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #f5f3ee;
   color: #20231f;
   font-family: Arial, sans-serif;
 }
+
 main {
   max-width: 520px;
   margin: 60px auto;
   padding: 24px;
 }
+
 .card {
   background: #fffefa;
   border: 1px solid #deded5;
@@ -25,18 +29,25 @@ main {
   padding: 30px 22px;
   text-align: center;
 }
+
 .label {
   font-size: 12px;
   letter-spacing: 3px;
   color: #777;
   text-transform: uppercase;
 }
+
 h1 {
   font-family: Georgia, serif;
   font-size: 32px;
   font-weight: normal;
 }
-.description { color: #666; line-height: 1.6; }
+
+.description {
+  color: #666;
+  line-height: 1.6;
+}
+
 .play-button {
   width: 100%;
   padding: 20px;
@@ -49,48 +60,77 @@ h1 {
   font-weight: bold;
   cursor: pointer;
 }
+
 .progress {
   width: 100%;
   margin-top: 25px;
   accent-color: #344c3b;
 }
+
 .time {
   display: flex;
   justify-content: space-between;
   color: #777;
   font-size: 12px;
 }
+
 .back {
   display: inline-block;
   margin-top: 25px;
   color: #344c3b;
 }
+
+.listening-reminder {
+  text-align: center;
+  color: #666b63;
+  font-size: 12px;
+  margin-top: 30px;
+}
 </style>
 </head>
+
 <body>
 <main>
   <div class="card">
     <div class="label">Exhibit Audio Guide</div>
+
     <h1>Exhibit 03</h1>
+
     <p class="description">
       Your exhibit description can be added here later.
     </p>
+
     <button class="play-button" id="playButton">
       ▶ TAP TO LISTEN
     </button>
+
     <audio id="audio" preload="none">
       <source src="audio/exhibit-03.mp3" type="audio/mpeg">
     </audio>
-    <input class="progress" id="progress"
-      type="range" min="0" max="100" value="0"
-      aria-label="Audio progress">
+
+    <input
+      class="progress"
+      id="progress"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+      aria-label="Audio progress"
+    >
+
     <div class="time">
       <span id="currentTime">0:00</span>
       <span id="duration">0:00</span>
     </div>
   </div>
+
   <a class="back" href="index.html">← All exhibits</a>
+
+  <p class="listening-reminder">
+    🎧 For the best experience, please use headphones or earphones.
+  </p>
 </main>
+
 <script>
 const audio = document.getElementById("audio");
 const button = document.getElementById("playButton");
@@ -98,15 +138,20 @@ const progress = document.getElementById("progress");
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
+
   const min = Math.floor(seconds / 60);
   const sec = Math.floor(seconds % 60);
+
   return min + ":" + String(sec).padStart(2, "0");
 }
 
 button.addEventListener("click", async () => {
   try {
-    if (audio.paused) await audio.play();
-    else audio.pause();
+    if (audio.paused) {
+      await audio.play();
+    } else {
+      audio.pause();
+    }
   } catch (error) {
     button.textContent = "AUDIO UNAVAILABLE";
   }
@@ -115,22 +160,33 @@ button.addEventListener("click", async () => {
 audio.addEventListener("play", () => {
   button.textContent = "Ⅱ PAUSE AUDIO";
 });
+
 audio.addEventListener("pause", () => {
   button.textContent = "▶ TAP TO LISTEN";
 });
+
+audio.addEventListener("ended", () => {
+  button.textContent = "▶ PLAY AGAIN";
+});
+
 audio.addEventListener("timeupdate", () => {
   document.getElementById("currentTime").textContent =
     formatTime(audio.currentTime);
-  if (audio.duration)
+
+  if (audio.duration) {
     progress.value = (audio.currentTime / audio.duration) * 100;
+  }
 });
+
 audio.addEventListener("loadedmetadata", () => {
   document.getElementById("duration").textContent =
     formatTime(audio.duration);
 });
+
 progress.addEventListener("input", () => {
-  if (audio.duration)
+  if (audio.duration) {
     audio.currentTime = (progress.value / 100) * audio.duration;
+  }
 });
 </script>
 </body>
